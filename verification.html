@@ -32,19 +32,21 @@ storage, sealed as AES-256-GCM ciphertext with the key held in your phone's
 Android Keystore, and the app opens no door into that storage. Android backup
 is off for this app.</p>
 
-<h2>Current release: 2.6.7 (versionCode 44)</h2>
-<p>Published on Google Play on 2026-11-26. The release artifacts, with the
+<h2>Current release: 2.6.10 (versionCode 47)</h2>
+<p class="meta">Product revision: 2.6.10 — one revision number across the app,
+Google Play, the source repository and this page.</p>
+<p>Published on Google Play on 2026-12-01. The release artifacts, with the
 SHA-256 fingerprint of each:</p>
 <ul>
-<li><strong>AirGapKeyboard-v2.6.7.apk</strong> — the directly distributed APK, signed
-with the house release key (85,697,437 bytes)<br>
-<code>859763f46cc0078ff6d22933ec6949375e05aa60d4d697f24386eae297b9d031</code></li>
-<li><strong>AirGapKeyboard-v2.6.7-universal.apk</strong> — universal APK from the same
-bundle (85,635,815 bytes)<br>
-<code>b2ac883ab5ebeb021ee985443d8dfeab805d062891ae041afa0998648eb1e047</code></li>
-<li><strong>AirGapKeyboard-v2.6.7.aab</strong> — the app bundle uploaded to Google Play
-(76,329,167 bytes)<br>
-<code>29c0fc037e23e4718f01935d4f6912df8d6202207ce4e5b701fbf3080382dad5</code></li>
+<li><strong>AirGapKeyboard-v2.6.10.apk</strong> — the directly distributed APK, signed
+with the house release key (85,697,506 bytes)<br>
+<code>0281965a17e7af34b295ec2b5b6f8b9d249e91b1253294758dcaf58ce1fbec88</code></li>
+<li><strong>AirGapKeyboard-v2.6.10-universal.apk</strong> — universal APK from the same
+bundle (85,635,884 bytes)<br>
+<code>0cbcd5a61bb971452754997a1b7cbd420672d5981911eecbc0cc20a9f520edec</code></li>
+<li><strong>AirGapKeyboard-v2.6.10.aab</strong> — the app bundle uploaded to Google Play
+(76,336,428 bytes)<br>
+<code>2f520ec16b2e63dedb5037f3abc8e9b2357671a42b31e665cdb684213dbeb9e6</code></li>
 <li><strong>House signing certificate</strong> (SHA-256)<br>
 <code>78:A2:FB:0F:F7:73:77:F2:0B:5D:1E:10:F6:57:7E:2B:6E:E7:F9:B2:40:B5:E6:B8:52:9E:F0:6E:F2:05:9E:0C</code><br>
 Copies installed from Google Play are signed by Google's app-signing key over
@@ -54,9 +56,10 @@ certificate matches the house fingerprint above.</li>
 
 <h2>Test evidence for this release</h2>
 <ul>
-<li><strong>Core test battery: 5,214 checks, all passing</strong> — the keyboard's
-core logic, including the auto-send verdict logic and the dictionary
-preservation rules, exercised on the exact tree this release was built from.</li>
+<li><strong>Core test battery: 5,267 checks, all passing</strong> — the keyboard's
+core logic, including the crash-record hardening, the plain dictionary backup
+rules and the auto-send door census, exercised on the exact tree this release
+was built from.</li>
 <li><strong>Emoji data battery: 17,063 checks, all passing</strong> — every emoji
 sequence the keyboard ships, verified against its source data.</li>
 <li><strong>Artifact security probes: 8 of 8 passing</strong> — run against the built
@@ -67,13 +70,17 @@ package.</li>
 <li><strong>Independent gate: PASS, no findings.</strong> Under this house's rules the
 person who builds a release never grades it. A separate tester checked out
 the release tree fresh, re-ran the full battery, verified the artifact
-fingerprints above, and swept the auto-send verdict logic across its full
-96-case truth table — it reports SENT in exactly one case: the one where the
-send is positively confirmed.</li>
+fingerprints above, and drove the shipped crash-record code with hostile
+inputs — forged record headers parse as exactly one record, and a torn
+record counts as zero. An independent re-check of this release against
+Google Play's policies also passed.</li>
 </ul>
 
 <h2>Software bill of materials</h2>
-<p>The release's SBOM (CycloneDX 1.5, 17 components) is published here:
+<p>No separate SBOM was cut for this release: the dependency set is unchanged
+in 2.6.10 — the Google Play Billing library chain is byte-identical to
+2.6.7's — so the 2.6.7 SBOM describes this release's components exactly. The
+SBOM (CycloneDX 1.5, 17 components) is published here:
 <a href="sbom-v2.6.7.cdx.json">sbom-v2.6.7.cdx.json</a>. One known
 vulnerability is on record, stated plainly: Guava 32.1.2-android, carried
 inside the Google Play Billing library, is subject to CVE-2026-102554
@@ -84,11 +91,13 @@ risk in the project's bench report, and that acceptance lapses the moment
 the billing library changes.</p>
 
 <h2>Scope of this page</h2>
-<p>Every number above belongs to version 2.6.7 (44) and the artifacts named
-here. A later version gets its own updated page before it is called
-verified. What no page can prove is your phone itself — the app's own Proof
-screen (Settings → About → Proof) runs the permission, network-refusal and
-encryption checks live on your device, with your phone's own key.</p>
+<p>Every number above belongs to version 2.6.10 (47) and the artifacts named
+here — the SBOM is the one exception: it is the 2.6.7 census, carried forward
+because the dependency set did not change in 2.6.10. A later version gets its
+own updated page before it is called verified. What no page can prove is your
+phone itself — the app's own Proof screen (Settings → About → Proof) runs the
+permission, network-refusal and encryption checks live on your device, with
+your phone's own key.</p>
 
 <footer>AirGap Keyboard is a product of 2351485 ALBERTA INC. (AIMLDS), Calgary, Alberta, Canada. · <a href="index.html">Privacy policy</a></footer>
 </body>
